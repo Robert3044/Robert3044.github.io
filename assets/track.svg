@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 244" fill="none">
+  <defs>
+    <path id="track" d="M126 60H214C270 60 245 142 306 142S340 46 410 46C486 46 488 193 410 193H265C202 193 224 117 180 117S170 194 120 194C42 194 46 60 126 60Z"/>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#a5ceff" opacity=".16"/></pattern>
+  </defs>
+  <rect width="540" height="244" fill="url(#grid)"/>
+  <use href="#track" stroke="#678dbe" stroke-width="23"/>
+  <use href="#track" stroke="#0b182b" stroke-width="21"/>
+  <use href="#track" stroke="#9ecaff" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <path stroke="#93bdec" stroke-width="3" stroke-dasharray="3 3" d="M144 50v21m3-24v21m3-18v21"/>
+    <style>
+    .parked{display:none}
+    @media(prefers-reduced-motion:reduce){.moving{display:none}.parked{display:inline}}
+  </style>
+  <defs><g id="vehicle" stroke="#c5e3ff" fill="#274772">
+    <rect x="-20" y="-14" width="40" height="28" rx="5"/><path d="M20 0h8m0-16v32" stroke-width="4"/>
+    <rect x="-12" y="-19" width="16" height="6" rx="2"/><rect x="-12" y="13" width="16" height="6" rx="2"/>
+    <rect x="-10" y="-8" width="19" height="16" rx="2" fill="#07172b"/><circle r="3" fill="#aeebff"/>
+  </g>
+  </defs><use href="#vehicle" class="parked" transform="translate(330 193) rotate(180)"/>
+  <use href="#vehicle" class="moving">
+    <animateMotion dur="13s" rotate="auto" repeatCount="indefinite" begin="-7s">
+      <mpath href="#track"/>
+    </animateMotion>
+  </use>
+  <circle cx="213" cy="60" r="12" fill="#6ab3ff" opacity=".27"/><circle cx="213" cy="60" r="4" fill="#ddf5ff"/>
+  <path d="m283 63 10 10-10 10m12-20 10 10-10 10" stroke="#b3d9ff" stroke-width="2"/>
+</svg>

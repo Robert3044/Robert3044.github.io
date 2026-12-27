@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 430" fill="none" stroke="#98c6ff" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#98c6ff" stroke="none" opacity=".42"/></pattern>
+    <pattern id="tread" width="12" height="10" patternUnits="userSpaceOnUse"><path opacity=".6" d="M0 1l6 5 6-5"/></pattern>
+    <g id="wheel">
+      <rect x="113" y="202" width="42" height="109" rx="9" fill="#102541"/>
+      <rect x="116" y="205" width="36" height="103" rx="8" fill="url(#tread)"/>
+      <rect x="155" y="247" width="44" height="18" rx="3"/>
+      <rect x="177" y="227" width="42" height="58" rx="5" fill="#122b4d"/>
+      <path d="M186 227v58m8-58v58m6-48h10m-10 38h10M119 202v109m30-109v109"/>
+    </g>
+    <g id="sensor">
+      <rect x="-10" y="-10" width="20" height="20" rx="3" fill="#173358"/>
+      <circle r="5" stroke="#d4edff" fill="#94cdff"/><path d="M0 10v13"/>
+    </g>
+    <g id="bolt"><circle r="5"/><path d="M-2 0h4M0-2v4"/></g>
+  </defs>
+  <rect width="520" height="430" fill="url(#dot)" stroke="none"/>
+  <g opacity=".43"><circle cx="260" cy="220" r="185" stroke-dasharray="3 6"/><circle cx="260" cy="220" r="161"/><path d="M260 8v400M47 256h426" stroke-dasharray="9 6 1 6"/></g>
+  <path d="M248 39l12-12 12 12m-19 4 7-7 7 7" stroke="#f0fbff" stroke-width="2"/>
+  <path d="M164 318V172l41-58h110l41 58v146l-40 40H204z" fill="#11233e" stroke-width="1.7"/>
+  <path d="M183 206v-29l36-51h82l36 51v29zM197 301h126v22l-19 19h-88l-19-19z" fill="#183459"/>
+  <use href="#wheel"/><use href="#wheel" transform="translate(520) scale(-1 1)"/>
+  <path d="M193 114h134m-67 0v40m-32-40v25l13 13m51-38v25l-13 13"/>
+  <rect x="137" y="71" width="246" height="41" rx="8" fill="#0e2039"/>
+  <use href="#sensor" x="155" y="90"/><use href="#sensor" x="185" y="90"/><use href="#sensor" x="215" y="90"/><use href="#sensor" x="245" y="90"/><use href="#sensor" x="275" y="90"/><use href="#sensor" x="305" y="90"/><use href="#sensor" x="335" y="90"/><use href="#sensor" x="365" y="90"/>
+  <rect x="216" y="155" width="88" height="137" rx="6" fill="#10315a"/>
+  <path d="M222 164h6m64 0h6" stroke-width="3"/><path d="M222 173h6m64 0h6" stroke-width="3"/><path d="M222 182h6m64 0h6" stroke-width="3"/><path d="M222 191h6m64 0h6" stroke-width="3"/><path d="M222 200h6m64 0h6" stroke-width="3"/><path d="M222 209h6m64 0h6" stroke-width="3"/><path d="M222 218h6m64 0h6" stroke-width="3"/><path d="M222 227h6m64 0h6" stroke-width="3"/><path d="M222 236h6m64 0h6" stroke-width="3"/><path d="M222 245h6m64 0h6" stroke-width="3"/><path d="M222 254h6m64 0h6" stroke-width="3"/><path d="M222 263h6m64 0h6" stroke-width="3"/><path d="M222 272h6m64 0h6" stroke-width="3"/><path d="M222 281h6m64 0h6" stroke-width="3"/>
+  <rect x="239" y="165" width="42" height="18" rx="3"/>
+  <path d="M241 215l19-19 19 19-19 19z" fill="#070e1b"/>
+  <rect x="244" y="258" width="32" height="24" rx="3"/>
+  <path d="M250 266h20m-20 5h20M222 315h76m-76 7h76"/>
+  <use href="#bolt" x="176" y="183"/><use href="#bolt" x="344" y="183"/>
+  <use href="#bolt" x="180" y="310"/><use href="#bolt" x="340" y="310"/>
+  <path d="M138 85 103 50H23m280 138 61-59h124M135 288l-64 68H18" stroke="#acd9ff"/>
+  <g font-family="Consolas,monospace" font-size="12" fill="#cfe8ff" stroke="none" letter-spacing="1">
+    <text x="23" y="41">IR × 8</text><text x="386" y="119">STM32F103</text><text x="19" y="373">ENCODER</text>
+    <text x="260" y="410" text-anchor="middle">LINE FOLLOWER</text>
+  </g>
+</svg>

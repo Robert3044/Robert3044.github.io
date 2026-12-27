@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 244" fill="none" stroke="#afd2ff" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#a5ceff" opacity=".16"/></pattern>
+    <g id="chip">
+      <rect x="-39" y="-39" width="78" height="78" rx="9" fill="#0b1b34"/>
+      <rect x="-31" y="-31" width="62" height="62" rx="5" fill="#162f52"/>
+      <g transform="rotate(0)"><path d="M-28 -40v-8" stroke-width="3"/><path d="M-20 -40v-8" stroke-width="3"/><path d="M-12 -40v-8" stroke-width="3"/><path d="M-4 -40v-8" stroke-width="3"/><path d="M4 -40v-8" stroke-width="3"/><path d="M12 -40v-8" stroke-width="3"/><path d="M20 -40v-8" stroke-width="3"/><path d="M28 -40v-8" stroke-width="3"/></g><g transform="rotate(90)"><path d="M-28 -40v-8" stroke-width="3"/><path d="M-20 -40v-8" stroke-width="3"/><path d="M-12 -40v-8" stroke-width="3"/><path d="M-4 -40v-8" stroke-width="3"/><path d="M4 -40v-8" stroke-width="3"/><path d="M12 -40v-8" stroke-width="3"/><path d="M20 -40v-8" stroke-width="3"/><path d="M28 -40v-8" stroke-width="3"/></g><g transform="rotate(180)"><path d="M-28 -40v-8" stroke-width="3"/><path d="M-20 -40v-8" stroke-width="3"/><path d="M-12 -40v-8" stroke-width="3"/><path d="M-4 -40v-8" stroke-width="3"/><path d="M4 -40v-8" stroke-width="3"/><path d="M12 -40v-8" stroke-width="3"/><path d="M20 -40v-8" stroke-width="3"/><path d="M28 -40v-8" stroke-width="3"/></g><g transform="rotate(270)"><path d="M-28 -40v-8" stroke-width="3"/><path d="M-20 -40v-8" stroke-width="3"/><path d="M-12 -40v-8" stroke-width="3"/><path d="M-4 -40v-8" stroke-width="3"/><path d="M4 -40v-8" stroke-width="3"/><path d="M12 -40v-8" stroke-width="3"/><path d="M20 -40v-8" stroke-width="3"/><path d="M28 -40v-8" stroke-width="3"/></g>
+      <circle cx="-23" cy="-23" r="2" fill="#afd2ff"/>
+    </g>
+  </defs>
+  <rect width="540" height="244" fill="url(#grid)" stroke="none"/>
+  <path stroke="#87baff" d="M88 116h65l12-11h54m-131 23h65l12 11h54M323 116h44l12-11h71m-127 23h44l12 11h71"/>
+  <use href="#chip" x="90" y="122"/><use href="#chip" x="270" y="122"/>
+  <path d="M410 109a54 54 0 0 1 80 0m-69 10a39 39 0 0 1 58 0m-47 10a24 24 0 0 1 36 0" stroke-width="5"/>
+  <circle cx="450" cy="144" r="6" fill="#bbdfff"/>
+  <g font-family="Consolas,monospace" font-size="15" stroke="none" fill="#d8edff" text-anchor="middle">
+    <text x="90" y="127">F407</text><text x="270" y="127">ESP32</text>
+    <text x="179" y="91" font-size="12">UART</text><text x="360" y="91" font-size="12">MQTT</text>
+  </g>
+  <style>
+    @media(prefers-reduced-motion:no-preference){
+      .signal{animation:send 2.8s linear infinite}
+      .return{animation:receive 2.8s linear infinite}
+      @keyframes send{0%,100%{transform:translate(-18px);opacity:0}30%{opacity:1}60%{transform:translate(32px);opacity:0}}
+      @keyframes receive{0%,40%,100%{transform:translate(20px);opacity:0}70%{opacity:1}99%{transform:translate(-29px);opacity:0}}
+    }
+  </style>
+  <g fill="#def8ff" stroke-width="3"><circle class="signal" cx="185" cy="105" r="3"/><circle class="return" cx="354" cy="128" r="3"/></g>
+</svg>

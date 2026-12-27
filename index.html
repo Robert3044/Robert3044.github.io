@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a12">
+  <meta name="description" content="Robert 的个人主页。这里记录我的 PCB 设计、STM32 循迹小车、仓储巡检机器人和一些浏览器小实验。">
+  <title>Robert·主页</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel='stylesheet' href='versions.css'>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="i-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.6" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.31-3.71-1.31-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.13a10.6 10.6 0 0 1 5.52 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.15-5.03 5.42.4.34.75 1 .75 2.04v3.05c0 .29.2.63.76.53A11 11 0 0 0 12 1Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3" d="M9 5v14m6 0V5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 12 8-12 8Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 13.8 4-4m-3.7-2.2 2.9-2.9a4.3 4.3 0 1 1 6.1 6.1l-3 3M13.7 16.4l-2.9 2.9a4.3 4.3 0 0 1-6.1-6.1l3-3"></path></symbol>
+<symbol id="notes" viewBox="0 0 24 24"><path d="M9 17.5V6l11-2v11.5M9 9l11-2"></path><ellipse cx="5.8" cy="18" rx="3.2" ry="2.4"></ellipse><ellipse cx="16.8" cy="16" rx="3.2" ry="2.4"></ellipse></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"></rect></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3q2 0 3.5 3L15 17q.8 1 2 1h4m-3-3 3 3-3 3M3 18h3q2 0 4-4m3-5 2-2q1-1 2-1h4m-3-3 3 3-3 3"></path></symbol>
+</svg>
+<header id="header">
+  <a class="logo" href="#home" aria-label="Robert 主页"><img src="assets/mark.svg" width="52" height="47" alt=""></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="#home">首页</a>
+    <a href="#about">关于我</a>
+    <a href="#projects">我的项目</a>
+    <a href="#atlas">星图工坊</a>
+    <a href="#journal">手记</a>
+    <details id="tools"><summary>工具集</summary><div>
+      <a href="#portal">小站门户</a><a href="#games">小游戏</a><a href="network.html">网络环境检测</a>
+      <a href="#effects">特效实验室</a><a href="#search">搜索</a>
+    </div></details>
+    <a href="#contact">联系我</a>
+  </nav>
+  <div class="utilities">
+    <script src='versions.js' data-version='3'></script>
+    <button id="sound" aria-pressed="false" aria-label="环境音"><span class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span id="sound-state">环境音 · 关</span></button>
+    <button id="theme-toggle" aria-label="切换主题" title="切换主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button id="fullscreen" aria-label="全屏" title="全屏"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+    <button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<main>
+<div class="page active" id="page-home">
+  <section id="home" aria-labelledby="name">
+    <canvas id="cosmos" hidden aria-hidden="true"></canvas>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="intro">
+      <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Hello, world</p>
+      <h1 id="name"><span>R</span>obert<svg viewBox="0 0 160 70" aria-hidden="true">
+        <path d="M37 32C-51 89 163 31 145 8C136-4 74 11 37 32M38 34C78 14 136 4 139 12C145 28-21 77 38 34" fill="currentColor" fill-rule="evenodd" stroke="var(--bg)" stroke-width="2" paint-order="stroke"/>
+        <path d="M120 0Q120 14 134 14Q120 14 120 28Q120 14 106 14Q120 14 120 0" fill="white"/>
+      </svg></h1>
+      <p class="signature">画 PCB，写嵌入式程序，造会跑的机器人。</p>
+      <p class="subtitle">电子工程学院在读，喜欢折腾 PCB、STM32 和 ESP32。</p>
+      <div class="actions">
+        <a class="pill primary" href="#atlas">生成我的星图 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <button class="pill" id="explore"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>沉浸探索</button>
+        <div class="social">
+          <a class="round" aria-label="GitHub" title="GitHub · Robert3044" href="https://github.com/Robert3044" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+          <a class="round" aria-label="写邮件给 Robert" title="Robert1025@qq.com" href="mailto:Robert1025@qq.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <button class="pill" id="leave" hidden><svg class="icon left" aria-hidden="true"><use href="#i-arrow"/></svg>返回主页</button>
+    <div class="deck">
+      <div class="clock"><svg class="icon" aria-hidden="true"><use href="#i-world"/></svg><time id="zone-clock"></time><small>UTC+8</small></div>
+      <a href="#about" class="down">向下探索 <svg class="icon downward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="scenes">
+        <span id="scene" aria-live="polite">星环行星</span>
+        <span id="number">01</span><span class="progress"></span><span class="total">03</span>
+        <button class="round" id="prev" aria-label="上一场景"><svg class="icon left" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="round" id="next" aria-label="下一场景"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button id="motion" aria-label="暂停动画"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+      </div>
+    </div>
+    <p class="hint" hidden>拖动旋转 · 滚轮或双指缩放</p>
+  </section>
+  <section class="chapter" id="about">
+    <div class="sketch">
+      <img src="assets/robot.svg" alt="双轮循迹小车的俯视示意图，车头有八路灰度传感器" width="520" height="430">
+    </div>
+    <div class="bio">
+      <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>About me</p>
+      <h2>嗨，我是 <em>Robert</em></h2>
+      <p>我是电子工程学院的学生，平时画 PCB、写固件、调小车。写循迹程序时，我最关心的是小车入弯的那一刻。传感器刚读到偏差，左右轮该各调多少，才能让它稳稳过弯？</p>
+      <p>我带队做过循迹机器人，现在在尝试让小车走进仓库，沿着货架巡检，把传感器读数传回电脑。</p>
+      <p>放下烙铁，我也爱刷安卓系统、折腾路由器，偶尔给这个小站添点新玩法。</p>
+      <a class="more" href="https://github.com/Robert3044" target="_blank" rel="noopener">在 GitHub 上看我的代码 <svg class="icon out" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div id="radio">
+        <button class="round" id="listen" aria-label="播放环境音"><svg class="icon"><use href="#i-play"/></svg></button>
+        <div><small>星间电台</small><strong id="trackName" aria-live="polite">引力星环</strong></div>
+        <button class="round" id="skip" aria-label="下一首环境音"><svg class="icon"><path d="M5 5v14l10-7zM18 5v14"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="projects">
+    <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Selected projects</p>
+    <h2>我的项目</h2>
+    <div class="work">
+      <article>
+        <div class="diagram" aria-hidden="true"><img src="assets/track.svg" alt=""></div>
+        <small>01 &nbsp; / &nbsp; STM32F103 · C · HAL</small>
+        <h3>双轮循迹小车</h3>
+        <p>用 8 路灰度传感器找黑线，用两个编码器测轮速。每隔 10 毫秒，小车就调整一次左右轮的动力，按里程和路面标记切换 19 个赛段。</p>
+        <a class="more" target="_blank" rel="noopener" href="https://github.com/Robert3044/STM32-Line-Follower">查看开源固件 <svg class="icon out" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article>
+        <div class="diagram" aria-hidden="true"><img src="assets/gateway.svg" alt=""></div>
+        <small>02 &nbsp; / &nbsp; STM32F407 · ESP32-C5 · MQTT</small>
+        <h3>智巡慧拣</h3>
+        <p>我在做一台仓储巡检机器人。STM32 负责行驶和任务切换，ESP32 采集环境数据，再把车端状态发给上位机。货位识别和分拣还在联调中。</p>
+        <details><summary>查看通信方案</summary><p>车端通过 UART4 与网关双向通信。网关把数据整理成 JSON，通过 MQTT 上报。上位机下发的任务也沿这条路径回到小车。</p></details>
+      </article>
+    </div>
+  </section>
+  <section id="atlas" class="chapter" aria-labelledby="atlasTitle">
+      <div class="inner workshop">
+        <div class="forge">
+          <p class="kicker"><svg class="icon"><use href="#i-star"></use></svg>STAR ATLAS</p>
+          <h2 id="atlasTitle">给名字一片星空</h2>
+          <p class="detail">输入名字或短句，画星图、听星铃。</p>
+          <form id="atlasForm" novalidate="">
+            <label class="noshow" for="seedName">星图上的名字或短句，最多 24 个字符</label>
+            <input type="text" autocomplete="off" spellcheck="false" id="seedName" value="Robert" maxlength="24" enterkeyhint="go" placeholder="写下你的名字" aria-describedby="mapStatus" required="">
+            <button type="button" id="randomMap" title="随机一个名字"><svg class="icon"><use href="#shuffle"></use></svg>随机灵感</button>
+            <button type="submit" id="generateMap" aria-label="生成星图">生成<svg class="icon"><use href="#arrow"></use></svg></button>
+          </form>
+        </div>
+        <div class="starPrint">
+          <canvas id="chart" width="1240" height="1240" aria-label="Robert 的专属星图" role="img"></canvas>
+          <div id="lights" aria-hidden="true"></div>
+        </div>
+        <div class="atelier">
+          <div class="forgeTools">
+            <div class="saveGroup">
+              <button id="saveMap" title="保存 2048 × 2048 方形 PNG"><svg class="icon"><use href="#download"></use></svg>保存星图</button>
+              <button id="openSizes" aria-expanded="false" aria-controls="sizes" aria-label="更多保存尺寸" title="方图和竖版分享卡"><svg class="icon"><use href="#chevron"></use></svg></button>
+              <div id="sizes" hidden="">
+                <button id="squareCard"><i></i><span>方形星图<small>2048 × 2048</small></span></button>
+                <button id="tallCard"><i></i><span>竖版分享卡<small>2048 × 2560</small></span></button>
+              </div>
+            </div>
+            <button id="shareMap" aria-label="复制这张星图的链接" title="链接含所填文字，接收者可见"><svg class="icon"><use href="#link"></use></svg>复制链接</button>
+            <button id="chime" aria-pressed="false"><svg class="icon"><use href="#notes"></use></svg><span>听星铃</span></button>
+          </div>
+          <p id="mapStatus" role="status">仅在本机生成 · 2048 × 2048 PNG</p>
+          <div id="linkFallback" hidden=""><label for="linkText">长按或选中链接复制</label><input id="linkText" readonly=""></div>
+          <a id="sendToMe" href="#contact" hidden="">喜欢的话，发给 Robert 看看？<svg class="icon"><use href="#arrow"></use></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="journal">
+    <p class="kicker">Field notes</p><h2>项目手记</h2>
+    <div id="entries"></div>
+  </section>
+  <section class="chapter" id="contact">
+    <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Contact</p>
+    <h2>一起聊聊？</h2>
+    <p>无论是小车过弯时的抖动，还是一块新板子的玩法，都欢迎来信。</p>
+    <div class="actions">
+      <a class="pill primary" href="mailto:Robert1025@qq.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Robert1025@qq.com</a>
+      <a class="pill" href="https://github.com/Robert3044" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub <svg class="icon out" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <button class="more" id="copyMail">复制邮箱地址</button>
+    <a class="more" href="#home">回到顶部 ↑</a>
+  </section>
+</div>
+<!-- SEARCH -->
+<div id="page-search" class="page">
+  <div class="search-container">
+    <div class="search-time" id="search-clock">00:00:00</div>
+    <div class="search-greeting" id="search-greeting">你好</div>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="搜索你想知道的..." autocomplete="off">
+      <button class="search-engine-btn" id="search-go-btn" onclick="doSearch()">搜索</button>
+    </div>
+    <div class="search-engines" id="search-engines">
+      <button class="active" data-engine="baidu">百度</button>
+      <button data-engine="bing">Bing</button>
+      <button data-engine="github">GitHub</button>
+    </div>
+    <div class="search-shortcuts">
+      <div class="shortcut" tabindex="0" role="button" onclick="window.open('https://github.com','_blank')"><div class="s-icon">🐙</div><div class="s-name">GitHub</div></div>
+      <div class="shortcut" tabindex="0" role="button" onclick="window.open('https://www.bilibili.com','_blank')"><div class="s-icon">📺</div><div class="s-name">B站</div></div>
+      <div class="shortcut" tabindex="0" role="button" onclick="window.open('https://www.deepl.com/translator','_blank')"><div class="s-icon">🌐</div><div class="s-name">翻译</div></div>
+      <div class="shortcut" tabindex="0" role="button" onclick="window.open('https://mail.qq.com','_blank')"><div class="s-icon">📧</div><div class="s-name">QQ邮箱</div></div>
+      <div class="shortcut" tabindex="0" role="button" onclick="window.open('https://www.zhihu.com','_blank')"><div class="s-icon">💡</div><div class="s-name">知乎</div></div>
+      <div class="shortcut" tabindex="0" role="button" onclick="router.go('portal')"><div class="s-icon">🚀</div><div class="s-name">门户</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTAL -->
+<div id="page-portal" class="page">
+  <div class="portal-welcome">
+    <div class="section-title">小站门户</div>
+    <div class="hitokoto-box" id="hitokoto-box">
+      <span id="hitokoto-text">加载中...</span>
+      <span class="from" id="hitokoto-from"></span>
+    </div>
+  </div>
+  <div class="neon-line"></div>
+  <div class="grid grid-2" style="margin-top:24px">
+    <div class="card" tabindex="0" role="button" onclick="router.go('games')" style="cursor:pointer">
+      <div class="card-title"><span class="icon">🎮</span> 游戏中心</div>
+      <p style="color:var(--text2);font-size:0.9rem">五子棋、切水果、中国象棋 — 三款HTML5小游戏</p>
+    </div>
+    <div class="card" tabindex="0" role="button" onclick="router.go('effects')" style="cursor:pointer">
+      <div class="card-title"><span class="icon">✨</span> 视觉特效</div>
+      <p style="color:var(--text2);font-size:0.9rem">烟花、樱花、3D 体渲染与流体模拟</p>
+    </div>
+    <div class="card" tabindex="0" role="button" onclick="router.go('search')" style="cursor:pointer">
+      <div class="card-title"><span class="icon">🔍</span> 极简搜索</div>
+      <p style="color:var(--text2);font-size:0.9rem">多引擎切换的极简搜索页面</p>
+    </div>
+  </div>
+  <div class="neon-line"></div>
+  <div style="text-align:center;padding:20px 0">
+    <h3 style="margin-bottom:16px;color:var(--text)">关于我</h3>
+    <p style="color:var(--text2);max-width:600px;margin:0 auto;line-height:1.8">
+      电子爱好者，热衷于安卓刷机、折腾各种数码设备<br>
+      喜欢动手做点小东西，永远在搞机的路上
+    </p>
+  </div>
+</div>
+
+<!-- GAMES -->
+<div id="page-games" class="page">
+  <div class="section-title">游戏中心</div>
+  <div class="section-desc">三款经典HTML5小游戏</div>
+  
+  <div id="game-selector" class="grid grid-3" style="margin-bottom:24px">
+    <div class="card" tabindex="0" role="button" style="cursor:pointer;text-align:center" onclick="loadGame('gomoku')">
+      <div style="font-size:2.5rem;margin-bottom:8px">⚫</div>
+      <div class="card-title" style="justify-content:center">五子棋</div>
+      <span class="badge badge-cyan">人机对战</span>
+    </div>
+    <div class="card" tabindex="0" role="button" style="cursor:pointer;text-align:center" onclick="loadGame('fruit')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🍉</div>
+      <div class="card-title" style="justify-content:center">切水果</div>
+      <span class="badge badge-green">触屏/鼠标</span>
+    </div>
+    <div class="card" tabindex="0" role="button" style="cursor:pointer;text-align:center" onclick="loadGame('xiangqi')">
+      <div style="font-size:2.5rem;margin-bottom:8px">♟️</div>
+      <div class="card-title" style="justify-content:center">中国象棋</div>
+      <span class="badge badge-magenta">三级AI</span>
+    </div>
+  </div>
+  
+  <div id="game-container" style="display:none">
+    <div style="text-align:center;margin-bottom:16px">
+      <button class="btn btn-outline" onclick="backToGameList()">← 返回游戏列表</button>
+      <span style="color:var(--text2);font-size:0.75rem;margin-left:12px">ESC</span>
+    </div>
+    <div id="game-area"></div>
+  </div>
+</div>
+
+<!-- EFFECTS -->
+<div id="page-effects" class="page">
+  <div class="section-title">视觉特效</div>
+  <div class="section-desc">浏览器中的视觉盛宴</div>
+  
+  <div id="effect-selector" class="grid grid-2" style="margin-bottom:24px">
+    <div class="card" tabindex="0" role="button" style="cursor:pointer;text-align:center" onclick="loadEffect('fireworks')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🎆</div>
+      <div class="card-title" style="justify-content:center">跨年烟花</div>
+      <span class="badge badge-cyan">Canvas 2D</span>
+    </div>
+    <div class="card" tabindex="0" role="button" style="cursor:pointer;text-align:center" onclick="loadEffect('dragon')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🐉</div>
+      <div class="card-title" style="justify-content:center">龙年烟花</div>
+      <span class="badge badge-magenta">互动式</span>
+    </div>
+    <div class="card" tabindex="0" role="button" style="cursor:pointer;text-align:center" onclick="loadEffect('3d')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🧊</div>
+      <div class="card-title" style="justify-content:center">3D体渲染</div>
+      <span class="badge badge-green">WebGL</span>
+    </div>
+    <div class="card" tabindex="0" role="button" style="cursor:pointer;text-align:center" onclick="loadEffect('fluid')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🌊</div>
+      <div class="card-title" style="justify-content:center">流体模拟</div>
+      <span class="badge badge-cyan">WebGL</span>
+    </div>
+    <div class="card" tabindex="0" role="button" style="cursor:pointer;text-align:center" onclick="loadEffect('sakura')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🌸</div>
+      <div class="card-title" style="justify-content:center">樱花飘落</div>
+      <span class="badge badge-magenta">经典背景</span>
+    </div>
+  </div>
+  
+  <div id="effect-container" style="display:none">
+    <div style="text-align:center;margin-bottom:16px">
+      <button class="btn btn-outline" onclick="backToEffectList()">← 返回特效列表</button>
+      <span style="color:var(--text2);font-size:0.75rem;margin-left:12px">ESC</span>
+    </div>
+    <div id="effect-area"></div>
+  </div>
+</div>
+
+</main>
+<footer>© 2022–<span id="year"></span> Robert &nbsp; · &nbsp; 永远相信美好的事情即将发生 &nbsp; · &nbsp; 已运行 <span id="uptime-days"></span> 天</footer>
+<script src="effects.js"></script>
+<script src="games.js"></script>
+<dialog id="reader" aria-labelledby="postTitle">
+  <button id="dismiss" aria-label="关闭文章">×</button><p class="kicker" id="tag"></p><h2 id="postTitle"></h2>
+  <div id="prose"></div><div class="actions"><button class="pill" id="copyPost">复制链接</button><a id="nextPost" class="pill primary">下一篇 →</a></div>
+</dialog>
+<div id="pointer" hidden aria-hidden="true"><i></i><svg><use href="#i-star"/></svg></div>
+<script src="particles.js?v=9"></script>
+<script src="sky.js?v=9"></script>
+<script src="studio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

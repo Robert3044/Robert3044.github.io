@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../images/favicon.ico">
+  <title>Robert's HTML</title>
+  <link href="./js/bootstrap-4.4.1.css" rel="stylesheet">
+  <link href="./js/1025.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../versions.css">
+  <style>
+    iframe,img{max-width:100%;border:none}
+    h1{font-size:clamp(24px,4vw,40px)}
+    #weather{display:block;margin:auto;object-fit:contain}
+    .player{text-align:center}
+    /* 给右上角固定定位的版本切换器留出空间，避免遮住"返回引导页" */
+    main.container{padding-top:52px}
+    @media (min-width:1345px){main.container{padding-top:0}}
+  </style>
+</head>
+<body>
+  <script src="../../versions.js" data-version="1"></script>
+  <script src="./js/js.js"></script>
+  <main class="container">
+    <hr>
+    <div class="d-flex align-items-center justify-content-between">
+      <h1>Robert's Website</h1>
+      <a href="../index.html">返回引导页</a>
+    </div>
+    <hr>
+    <div class="row">
+      <div class="col-md-7">
+        <h5>欢迎来到我的网站</h5>
+        <p><a href="mailto:Robert1025@qq.com">Robert1025@qq.com</a></p>
+      </div>
+      <div class="col-md-5">
+        <strong>每日一言</strong>
+        <p id="hitokoto">永远相信美好的事情即将发生</p>
+      </div>
+    </div>
+    <hr>
+    <div class="row">
+      <section class="col-md-6">
+        <h2>当地天气</h2>
+        <hr>
+        <iframe id="weather" title="当地天气" width="340" height="50" scrolling="no" src="https://i.tianqi.com?c=code&amp;id=11&amp;icon=1&amp;site=12"></iframe>
+        <p class="text-center"><a href="https://www.tianqi.com/" target="_blank" rel="noopener">查询更多天气 ↗</a></p>
+      </section>
+      <section class="col-md-6">
+        <h2>音乐播放器</h2>
+        <div class="player">
+          <iframe title="网易云音乐歌单" width="330" height="210" src="https://music.163.com/outchain/player?type=0&amp;id=7008588209&amp;auto=0&amp;height=430"></iframe>
+          <p><a href="https://music.163.com/#/playlist?id=7008588209" target="_blank" rel="noopener">在网易云音乐打开歌单</a></p>
+        </div>
+      </section>
+    </div>
+    <hr>
+    <h2>Work</h2>
+    <hr>
+    <div class="row">
+      <section class="col-md-6">
+        <h4>有意义的东西</h4>
+        <h5><span class="badge badge-secondary">Web</span></h5>
+        <p><a href="https://space.bilibili.com/518761962">我的哔哩哔哩主页</a></p>
+        <p><a href="../home/index.html">超简洁主页</a></p>
+        <p><a href="./game/game.html">HTML 小游戏</a></p>
+      </section>
+      <section class="col-md-6">
+        <h4>Others</h4>
+        <h5><span class="badge badge-secondary">Web</span></h5>
+        <p><a href="./Water/index.html">液体流动特效</a></p>
+        <p><a href="../1025/index.html">跨年彩蛋</a> · <a href="../Dragon-2024/index.html">龙年大吉</a></p>
+        <p>3D 体渲染 &nbsp; <a href="./3D-Object1.html">版本一</a> · <a href="./3D-Object2.html">版本二</a></p>
+      </section>
+    </div>
+    <hr>
+    <h2>End</h2>
+    <hr>
+  </main>
+  <script>
+    fetch('https://v1.hitokoto.cn/?encode=json')
+      .then(response => response.json())
+      .then(data => { if (data.hitokoto) document.querySelector('#hitokoto').textContent = data.hitokoto; })
+      .catch(() => {});
+  </script>
+</body>
+</html>

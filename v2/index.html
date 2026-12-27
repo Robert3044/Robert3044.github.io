@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robert's Portal · 2.0</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel='stylesheet' href='../versions.css'>
+</head>
+<body>
+
+<!-- SAKURA WEBGL BG -->
+<canvas id="sakura"></canvas>
+<script id="sakura_point_vsh" type="x-shader/x_vertex">
+uniform mat4 uProjection;
+uniform mat4 uModelview;
+uniform vec3 uResolution;
+uniform vec3 uOffset;
+uniform vec3 uDOF;
+uniform vec3 uFade;
+attribute vec3 aPosition;
+attribute vec3 aEuler;
+attribute vec2 aMisc;
+varying vec3 pposition;
+varying float psize;
+varying float palpha;
+varying float pdist;
+varying vec3 normX;
+varying vec3 normY;
+varying vec3 normZ;
+varying vec3 normal;
+varying float diffuse;
+varying float specular;
+varying float rstop;
+varying float distancefade;
+void main(void) {
+    vec4 pos = uModelview * vec4(aPosition + uOffset, 1.0);
+    gl_Position = uProjection * pos;
+    gl_PointSize = aMisc.x * uProjection[1][1] / -pos.z * uResolution.y * 0.5;
+    pposition = pos.xyz;
+    psize = aMisc.x;
+    pdist = length(pos.xyz);
+    palpha = smoothstep(0.0, 1.0, (pdist - 0.1) / uFade.z);
+    vec3 elrsn = sin(aEuler);
+    vec3 elrcs = cos(aEuler);
+    mat3 rotx = mat3(1.0,0.0,0.0, 0.0,elrcs.x,elrsn.x, 0.0,-elrsn.x,elrcs.x);
+    mat3 roty = mat3(elrcs.y,0.0,-elrsn.y, 0.0,1.0,0.0, elrsn.y,0.0,elrcs.y);
+    mat3 rotz = mat3(elrcs.z,elrsn.z,0.0, -elrsn.z,elrcs.z,0.0, 0.0,0.0,1.0);
+    mat3 rotmat = rotx * roty * rotz;
+    normal = rotmat[2];
+    mat3 trrotm = mat3(rotmat[0][0],rotmat[1][0],rotmat[2][0], rotmat[0][1],rotmat[1][1],rotmat[2][1], rotmat[0][2],rotmat[1][2],rotmat[2][2]);
+    normX = trrotm[0]; normY = trrotm[1]; normZ = trrotm[2];
+    const vec3 lit = vec3(0.6917144638660746, 0.6917144638660746, -0.20751433915982237);
+    float tmpdfs = dot(lit, normal);
+    if(tmpdfs < 0.0) { normal = -normal; tmpdfs = dot(lit, normal); }
+    diffuse = 0.4 + tmpdfs;
+    vec3 eyev = normalize(-pos.xyz);
+    if(dot(eyev, normal) > 0.0) { vec3 hv = normalize(eyev + lit); specular = pow(max(dot(hv, normal), 0.0), 20.0); }
+    else { specular = 0.0; }
+    rstop = clamp((abs(pdist - uDOF.x) - uDOF.y) / uDOF.z, 0.0, 1.0);
+    rstop = pow(rstop, 0.5);
+    distancefade = min(1.0, exp((uFade.x - pdist) * 0.69315 / uFade.y));
+}
+</script>
+<script id="sakura_point_fsh" type="x-shader/x_fragment">
+#ifdef GL_ES
+precision highp float;
+#endif
+uniform vec3 uDOF;
+uniform vec3 uFade;
+const vec3 fadeCol = vec3(0.02, 0.02, 0.05);
+varying vec3 pposition;
+varying float psize;
+varying float palpha;
+varying float pdist;
+varying vec3 normX;
+varying vec3 normY;
+varying vec3 normZ;
+varying vec3 normal;
+varying float diffuse;
+varying float specular;
+varying float rstop;
+varying float distancefade;
+float ellipse(vec2 p, vec2 o, vec2 r) { vec2 lp = (p - o) / r; return length(lp) - 1.0; }
+void main(void) {
+    vec3 p = vec3(gl_PointCoord - vec2(0.5, 0.5), 0.0) * 2.0;
+    vec3 d = vec3(0.0, 0.0, -1.0);
+    float nd = normZ.z;
+    if(abs(nd) < 0.0001) discard;
+    float np = dot(normZ, p);
+    vec3 tp = p + d * np / nd;
+    vec2 coord = vec2(dot(normX, tp), dot(normY, tp));
+    const float flwrsn = 0.258819045102521;
+    const float flwrcs = 0.965925826289068;
+    mat2 flwrm = mat2(flwrcs, -flwrsn, flwrsn, flwrcs);
+    vec2 flwrp = vec2(abs(coord.x), coord.y) * flwrm;
+    float r;
+    if(flwrp.x < 0.0) { r = ellipse(flwrp, vec2(0.065, 0.024) * 0.5, vec2(0.36, 0.96) * 0.5); }
+    else { r = ellipse(flwrp, vec2(0.065, 0.024) * 0.5, vec2(0.58, 0.96) * 0.5); }
+    if(r > rstop) discard;
+    vec3 col = mix(vec3(1.0, 0.8, 0.75), vec3(1.0, 0.9, 0.87), r);
+    float grady = mix(0.0, 1.0, pow(coord.y * 0.5 + 0.5, 0.35));
+    col *= vec3(1.0, grady, grady);
+    col *= mix(0.8, 1.0, pow(abs(coord.x), 0.3));
+    col = col * diffuse + specular;
+    col = mix(fadeCol, col, distancefade);
+    float alpha = (rstop > 0.001)? (0.5 - r / (rstop * 2.0)) : 1.0;
+    alpha = smoothstep(0.0, 1.0, alpha) * palpha;
+    gl_FragColor = vec4(col * 0.5, alpha);
+}
+</script>
+<script id="fx_common_vsh" type="x-shader/x_vertex">
+uniform vec3 uResolution;
+attribute vec2 aPosition;
+varying vec2 texCoord;
+varying vec2 screenCoord;
+void main(void) {
+    gl_Position = vec4(aPosition, 0.0, 1.0);
+    texCoord = aPosition.xy * 0.5 + vec2(0.5, 0.5);
+    screenCoord = aPosition.xy * vec2(uResolution.z, 1.0);
+}
+</script>
+<script id="bg_fsh" type="x-shader/x_fragment">
+#ifdef GL_ES
+precision highp float;
+#endif
+uniform vec2 uTimes;
+varying vec2 texCoord;
+varying vec2 screenCoord;
+void main(void) {
+    vec3 col;
+    float c;
+    vec2 tmpv = texCoord * vec2(0.8, 1.0) - vec2(0.95, 1.0);
+    c = exp(-pow(length(tmpv) * 1.8, 2.0));
+    col = mix(vec3(0.01, 0.01, 0.03), vec3(0.06, 0.02, 0.08) * 1.5, c);
+    gl_FragColor = vec4(col * 0.5, 1.0);
+}
+</script>
+<script id="fx_brightbuf_fsh" type="x-shader/x_fragment">
+#ifdef GL_ES
+precision highp float;
+#endif
+uniform sampler2D uSrc;
+uniform vec2 uDelta;
+varying vec2 texCoord;
+varying vec2 screenCoord;
+void main(void) {
+    vec4 col = texture2D(uSrc, texCoord);
+    gl_FragColor = vec4(col.rgb * 2.0 - vec3(0.5), 1.0);
+}
+</script>
+<script id="fx_dirblur_r4_fsh" type="x-shader/x_fragment">
+#ifdef GL_ES
+precision highp float;
+#endif
+uniform sampler2D uSrc;
+uniform vec2 uDelta;
+uniform vec4 uBlurDir;
+varying vec2 texCoord;
+varying vec2 screenCoord;
+void main(void) {
+    vec4 col = texture2D(uSrc, texCoord);
+    col = col + texture2D(uSrc, texCoord + uBlurDir.xy * uDelta);
+    col = col + texture2D(uSrc, texCoord - uBlurDir.xy * uDelta);
+    col = col + texture2D(uSrc, texCoord + (uBlurDir.xy + uBlurDir.zw) * uDelta);
+    col = col + texture2D(uSrc, texCoord - (uBlurDir.xy + uBlurDir.zw) * uDelta);
+    gl_FragColor = col / 5.0;
+}
+</script>
+<script id="fx_common_fsh" type="x-shader/x_fragment">
+#ifdef GL_ES
+precision highp float;
+#endif
+uniform sampler2D uSrc;
+uniform vec2 uDelta;
+varying vec2 texCoord;
+varying vec2 screenCoord;
+void main(void) { gl_FragColor = texture2D(uSrc, texCoord); }
+</script>
+<script id="pp_final_vsh" type="x-shader/x_vertex">
+uniform vec3 uResolution;
+attribute vec2 aPosition;
+varying vec2 texCoord;
+varying vec2 screenCoord;
+void main(void) {
+    gl_Position = vec4(aPosition, 0.0, 1.0);
+    texCoord = aPosition.xy * 0.5 + vec2(0.5, 0.5);
+    screenCoord = aPosition.xy * vec2(uResolution.z, 1.0);
+}
+</script>
+<script id="pp_final_fsh" type="x-shader/x_fragment">
+#ifdef GL_ES
+precision highp float;
+#endif
+uniform sampler2D uSrc;
+uniform sampler2D uBloom;
+uniform vec2 uDelta;
+varying vec2 texCoord;
+varying vec2 screenCoord;
+void main(void) {
+    vec4 srccol = texture2D(uSrc, texCoord) * 2.0;
+    vec4 bloomcol = texture2D(uBloom, texCoord);
+    vec4 col;
+    col = srccol + bloomcol * (vec4(1.0) + srccol);
+    col *= smoothstep(1.0, 0.0, pow(length((texCoord - vec2(0.5)) * 2.0), 1.2) * 0.5);
+    col = pow(col, vec4(0.45454545454545));
+    gl_FragColor = vec4(col.rgb, 1.0);
+    gl_FragColor.a = 1.0;
+}
+</script>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand" onclick="router.go('home')">⚡ ROBERT</div>
+  <div class="nav-links">
+    <a href="#search" data-page="search">搜索</a>
+    <a href="#home" data-page="home">主页</a>
+    <a href="#portal" data-page="portal">门户</a>
+    <a href="#games" data-page="games">游戏</a>
+    <a href="#effects" data-page="effects">特效</a>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+  </div>
+  <script src='../versions.js' data-version='2'></script>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+</nav>
+
+<!-- ========== PAGES ========== -->
+
+<!-- HOME -->
+<div id="page-home" class="page">
+  <div class="hero">
+    <div class="hero-title">
+      <span class="gradient">永远相信美好的事情</span><br>即将发生
+    </div>
+    <p class="hero-sub">电子爱好者 · 折腾永不停歇</p>
+    <div class="hero-buttons">
+      <button class="btn btn-outline" onclick="router.go('games')">玩游戏</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" id="uptime-days">0</div><div class="label">运行天数</div></div>
+      <div class="hero-stat"><div class="num" id="uptime-hours">0</div><div class="label">运行小时</div></div>
+      <div class="hero-stat"><div class="num">3</div><div class="label">游戏</div></div>
+      <div class="hero-stat"><div class="num">4</div><div class="label">特效</div></div>
+    </div>
+  </div>
+  <div class="neon-line"></div>
+  <div style="text-align:center;padding-bottom:40px">
+    <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap">
+      <a href="mailto:Robert1025@qq.com" class="btn btn-outline">📧 Robert1025@qq.com</a>
+      <a href="https://github.com/Robert3044" target="_blank" class="btn btn-outline">🐙 GitHub</a>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div id="page-search" class="page">
+  <div class="search-container">
+    <div class="search-time" id="search-clock">00:00:00</div>
+    <div class="search-greeting" id="search-greeting">你好</div>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="搜索你想知道的..." autocomplete="off">
+      <button class="search-engine-btn" id="search-go-btn" onclick="doSearch()">搜索</button>
+    </div>
+    <div class="search-engines" id="search-engines">
+      <button class="active" data-engine="baidu">百度</button>
+      <button data-engine="bing">Bing</button>
+      <button data-engine="github">GitHub</button>
+    </div>
+    <div class="search-shortcuts">
+      <div class="shortcut" onclick="window.open('https://github.com','_blank')"><div class="s-icon">🐙</div><div class="s-name">GitHub</div></div>
+      <div class="shortcut" onclick="window.open('https://www.bilibili.com','_blank')"><div class="s-icon">📺</div><div class="s-name">B站</div></div>
+      <div class="shortcut" onclick="window.open('https://www.deepl.com/translator','_blank')"><div class="s-icon">🌐</div><div class="s-name">翻译</div></div>
+      <div class="shortcut" onclick="window.open('https://mail.qq.com','_blank')"><div class="s-icon">📧</div><div class="s-name">QQ邮箱</div></div>
+      <div class="shortcut" onclick="window.open('https://www.zhihu.com','_blank')"><div class="s-icon">💡</div><div class="s-name">知乎</div></div>
+      <div class="shortcut" onclick="router.go('portal')"><div class="s-icon">🚀</div><div class="s-name">门户</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTAL -->
+<div id="page-portal" class="page">
+  <div class="portal-welcome">
+    <div class="section-title">Robert 的小站</div>
+    <div class="hitokoto-box" id="hitokoto-box">
+      <span id="hitokoto-text">加载中...</span>
+      <span class="from" id="hitokoto-from"></span>
+    </div>
+  </div>
+  <div class="neon-line"></div>
+  <div class="grid grid-2" style="margin-top:24px">
+    <div class="card" onclick="router.go('games')" style="cursor:pointer">
+      <div class="card-title"><span class="icon">🎮</span> 游戏中心</div>
+      <p style="color:var(--text2);font-size:0.9rem">五子棋、切水果、中国象棋 — 三款HTML5小游戏</p>
+    </div>
+    <div class="card" onclick="router.go('effects')" style="cursor:pointer">
+      <div class="card-title"><span class="icon">✨</span> 视觉特效</div>
+      <p style="color:var(--text2);font-size:0.9rem">烟花、3D体渲染、流体模拟 — 浏览器中的视觉盛宴</p>
+    </div>
+    <div class="card" onclick="router.go('search')" style="cursor:pointer">
+      <div class="card-title"><span class="icon">🔍</span> 极简搜索</div>
+      <p style="color:var(--text2);font-size:0.9rem">多引擎切换的极简搜索页面</p>
+    </div>
+  </div>
+  <div class="neon-line"></div>
+  <div style="text-align:center;padding:20px 0">
+    <h3 style="margin-bottom:16px;color:var(--text)">关于我</h3>
+    <p style="color:var(--text2);max-width:600px;margin:0 auto;line-height:1.8">
+      电子爱好者，热衷于安卓刷机、折腾各种数码设备<br>
+      喜欢动手做点小东西，永远在搞机的路上
+    </p>
+  </div>
+</div>
+
+<!-- GAMES -->
+<div id="page-games" class="page">
+  <div class="section-title">游戏中心</div>
+  <div class="section-desc">三款经典HTML5小游戏</div>
+  
+  <div id="game-selector" class="grid grid-3" style="margin-bottom:24px">
+    <div class="card" style="cursor:pointer;text-align:center" onclick="loadGame('gomoku')">
+      <div style="font-size:2.5rem;margin-bottom:8px">⚫</div>
+      <div class="card-title" style="justify-content:center">五子棋</div>
+      <span class="badge badge-cyan">人机对战</span>
+    </div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="loadGame('fruit')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🍉</div>
+      <div class="card-title" style="justify-content:center">切水果</div>
+      <span class="badge badge-green">触屏/鼠标</span>
+    </div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="loadGame('xiangqi')">
+      <div style="font-size:2.5rem;margin-bottom:8px">♟️</div>
+      <div class="card-title" style="justify-content:center">中国象棋</div>
+      <span class="badge badge-magenta">三级AI</span>
+    </div>
+  </div>
+  
+  <div id="game-container" style="display:none">
+    <div style="text-align:center;margin-bottom:16px">
+      <button class="btn btn-outline" onclick="backToGameList()">← 返回游戏列表</button>
+      <span style="color:var(--text2);font-size:0.75rem;margin-left:12px">ESC</span>
+    </div>
+    <div id="game-area"></div>
+  </div>
+</div>
+
+<!-- EFFECTS -->
+<div id="page-effects" class="page">
+  <div class="section-title">视觉特效</div>
+  <div class="section-desc">浏览器中的视觉盛宴</div>
+  
+  <div id="effect-selector" class="grid grid-2" style="margin-bottom:24px">
+    <div class="card" style="cursor:pointer;text-align:center" onclick="loadEffect('fireworks')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🎆</div>
+      <div class="card-title" style="justify-content:center">跨年烟花</div>
+      <span class="badge badge-cyan">Canvas 2D</span>
+    </div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="loadEffect('dragon')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🐉</div>
+      <div class="card-title" style="justify-content:center">龙年烟花</div>
+      <span class="badge badge-magenta">互动式</span>
+    </div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="loadEffect('3d')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🧊</div>
+      <div class="card-title" style="justify-content:center">3D体渲染</div>
+      <span class="badge badge-green">WebGL</span>
+    </div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="loadEffect('fluid')">
+      <div style="font-size:2.5rem;margin-bottom:8px">🌊</div>
+      <div class="card-title" style="justify-content:center">流体模拟</div>
+      <span class="badge badge-cyan">WebGL</span>
+    </div>
+  </div>
+  
+  <div id="effect-container" style="display:none">
+    <div style="text-align:center;margin-bottom:16px">
+      <button class="btn btn-outline" onclick="backToEffectList()">← 返回特效列表</button>
+      <span style="color:var(--text2);font-size:0.75rem;margin-left:12px">ESC</span>
+    </div>
+    <div id="effect-area"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2022-2026 Robert · 永远相信美好的事情即将发生 · <a href="https://github.com/Robert3044" target="_blank">GitHub</a></p>
+</footer>
+
+<!-- JS MODULES (order matters: sakura first, then modules, app.js last for router.init()) -->
+<script src="sakura.js"></script>
+<script src="effects.js"></script>
+<script src="games.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
